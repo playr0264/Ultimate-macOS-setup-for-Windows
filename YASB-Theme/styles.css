@@ -1,0 +1,1439 @@
+/* ============================================================
+   macOS DARK THEME for YASB (solid, no acrylic, no white items)
+   Font: SF Pro Text (weight 750)
+   Icons: Segoe Fluent Icons + Nerd Font + MacBarIcons
+   Accent: macOS dark System Blue #0a84ff
+   ============================================================ */
+
+:root {
+    --blue: #0a84ff;
+    --blue-hover: #409cff;
+    --blue-soft: rgba(10, 132, 255, 0.22);
+    --red: #ff453a;
+    --green: #30d158;
+    --orange: #ff9f0a;
+    --yellow: #ffd60a;
+    --teal: #40c8e0;
+    --purple: #bf5af2;
+
+    --text: #f2f2f7;
+    --text-secondary: rgba(235, 235, 245, 0.60);
+    --text-tertiary: rgba(235, 235, 245, 0.30);
+
+    --bar-bg: #1c1c1e;
+    --glass: #1c1c1e;
+    --glass-strong: #2c2c2e;
+    --glass-fill: #3a3a3c;
+    --glass-hover: #2c2c2e;
+    --glass-pressed: #48484a;
+    --glass-border: #3a3a3c;
+    --hairline: #38383a;
+
+    --accent: var(--blue);
+    --accent-hover: var(--blue-hover);
+    --accent-text: #ffffff;
+}
+
+* {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 750;
+    font-family: "SF Pro Text";
+    margin: 0;
+    padding: 0;
+}
+
+.yasb-bar {
+    padding: 0;
+    margin: 0;
+    background: #1c1c1e00;
+    background-color: #1c1c1e00;
+    border: none;
+    border-bottom: 0px solid #2c2c2e;
+    border-radius: 0px;
+}
+
+.widget:hover {
+    background-color: var(--glass-hover);
+}
+
+.widget {
+    padding: 0 6px;
+    margin: 0 7px;
+    border-radius: 22px;
+    border: 1px solid rgba(0, 0, 0, 0);
+}
+
+.widget .icon {
+    font-family: "Segoe Fluent Icons";
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.widget .label {
+    color: var(--text);
+}
+
+/* HOME */
+.widget.home-widget {
+    margin: 0 0 0 8px;
+    padding: 0;
+    min-width: 34px;
+    max-width: 34px;
+    min-height: 34px;
+    max-height: 34px;
+    border-radius: 9px;
+    margin-top: 2px;
+}
+
+.home-widget .label {
+    font-family: "JetBrainsMono NFP", "Segoe Fluent Icons";
+    font-size: 20px;
+    padding: 0 0 2px 0;
+    margin: 0;
+    min-width: 34px;
+    max-width: 34px;
+    min-height: 34px;
+    max-height: 34px;
+    text-align: center;
+}
+
+/* HOME DROPDOWN */
+.home-menu {
+    background-color: var(--glass);
+    border: 1px solid var(--hairline);
+    padding: 4px 0;
+    margin-left: 0px;
+}
+
+.home-menu .menu-item {
+    padding: 5px 40px 5px 14px;
+    margin: 0 4px;
+    border-radius: 5px;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.home-menu .menu-item:hover {
+    background-color: var(--blue);
+    color: #ffffff;
+}
+
+.home-menu .separator {
+    max-height: 1px;
+    background-color: var(--hairline);
+}
+
+/* KOMOREBI WORKSPACES */
+.yasb-bar .widget.komorebi-workspaces {
+    margin-left: 2px !important;
+    margin-right: 0px !important;
+    margin-bottom: 1px;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 1px;
+    font-size: 15px;
+}
+
+.yasb-bar .komorebi-workspaces .widget-container {
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    padding: 1px 6px 0 6px;
+    margin: 5px 0;
+    font-size: 15px;
+}
+
+.komorebi-workspaces .offline-status {
+    color: var(--text-secondary);
+    font-size: 15px;
+    padding: 1px 4px 0 4px;
+}
+
+/* EMPTY WORKSPACE */
+.komorebi-workspaces .ws-btn {
+    border: none;
+    background-color: var(--text-tertiary);
+    margin: 1px 4px 0 4px;
+    padding: 0;
+    color: transparent;
+    font-size: 1px;
+    border-radius: 4px;
+    height: 8px;
+    width: 8px;
+    transition: all 0.2s ease-in-out !important;
+}
+
+/* POPULATED WORKSPACE */
+.komorebi-workspaces .ws-btn.populated {
+    background-color: rgba(235, 235, 245, 0.55);
+    margin: 1px 4px 0 4px;
+}
+
+/* ACTIVE WORKSPACE */
+.komorebi-workspaces .ws-btn.active {
+    background-color: var(--orange);
+    color: transparent;
+    width: 36px;
+    height: 8px;
+    border-radius: 4px;
+    margin: 1px 4px 0 4px;
+}
+
+
+/* ACTIVE WINDOW */
+.active-window-widget .label {
+    font-size: 15px;
+    padding-top: 1px;
+    padding-bottom: 0;
+}
+
+/* CLOCK */
+.clock-widget .label {
+    font-size: 15px;
+    padding-top: 1px;
+    padding-bottom: 0;
+    margin-top: 1px;
+}
+
+/* CALENDAR DROPDOWN */
+.calendar {
+    background-color: var(--glass);
+    border: 1px solid var(--hairline);
+    font-family: "SF Pro Text";
+}
+
+.calendar .calendar-table,
+.calendar .calendar-table::item {
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    font-family: "SF Pro Text";
+}
+
+.calendar .calendar-table::item:selected {
+    color: #ffffff;
+    background-color: var(--blue);
+    border-radius: 11px;
+}
+
+.calendar .day-label {
+    margin-top: 20px;
+}
+
+.calendar .day-label,
+.calendar .month-label,
+.calendar .date-label {
+    font-size: 16px;
+    color: var(--blue);
+    min-width: 180px;
+    max-width: 180px;
+    font-family: "SF Pro Text";
+}
+
+.calendar .month-label {
+    color: var(--text-secondary);
+    margin-top: 6px;
+}
+
+.calendar .date-label {
+    font-family: "SF Pro Display";
+    font-weight: 700;
+    font-size: 88px;
+    color: var(--text);
+    margin-top: 4px;
+}
+
+/* DISK */
+.disk-widget {
+    padding: 0;
+}
+
+.disk-widget .icon {
+    color: var(--text);
+}
+
+/* DISK DROPDOWN */
+.disk-group {
+    background-color: var(--glass);
+    border: 1px solid var(--hairline);
+}
+
+.disk-group-row {
+    min-width: 220px;
+    max-width: 220px;
+    max-height: 40px;
+    margin: 0;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0);
+}
+
+.disk-group-row:hover {
+    background-color: var(--glass-hover);
+    border: 1px solid var(--hairline);
+}
+
+.disk-group-label-bar {
+    max-height: 6px;
+    border: 0px solid rgba(0, 0, 0, 0);
+    background-color: #3a3a3c;
+    border-radius: 3px;
+}
+
+.disk-group-label-bar::chunk {
+    background-color: var(--blue);
+    border-radius: 3px;
+}
+
+.disk-group-label {
+    font-size: 13px;
+}
+
+.disk-group-label-size {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* VOLUME */
+.volume-widget {
+    margin-left: 0;
+    padding: 0;
+}
+
+.volume-widget .icon {
+    padding: 0 6px;
+    color: var(--text);
+}
+
+.volume-widget .label {
+    font-size: 13px;
+}
+
+/* AUDIO DROPDOWN */
+.audio-menu {
+    background-color: var(--glass);
+    border: 1px solid var(--hairline);
+}
+
+.audio-container .device {
+    background-color: transparent;
+    border: none;
+    padding: 6px 8px 6px 4px;
+    margin: 2px 4px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.audio-container .device.selected {
+    background-color: var(--blue-soft);
+    color: var(--blue);
+}
+
+.audio-container .device:hover {
+    background-color: var(--glass-hover);
+}
+
+/* MEDIA */
+.media-widget {
+    padding: 0;
+}
+
+.media-widget .label {
+    font-size: 13px;
+    padding: 0;
+}
+
+.media-widget .btn {
+    color: var(--blue);
+}
+
+.media-widget .icon {
+    padding: 0 6px;
+    color: var(--blue);
+}
+
+
+/* POWER WIDGET */
+.power-menu-widget {
+    padding-left: 3px;
+}
+
+.power-menu-widget .label {
+    font-family: "Segoe Fluent Icons";
+    font-weight: 400;
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* POWER MENU POPUP */
+.uptime {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+}
+
+.power-menu-popup .button {
+    padding: 0;
+    width: 160px;
+    height: 240px;
+    border-radius: 16px;
+    background-color: var(--glass-strong);
+    color: var(--text);
+    border: 4px solid rgba(0, 0, 0, 0);
+}
+
+.power-menu-popup .button.hover {
+    background-color: #3a3a3c;
+    border: 4px solid var(--blue);
+}
+
+.power-menu-popup .button .label {
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.power-menu-popup .button .icon {
+    font-family: "Segoe Fluent Icons";
+    font-weight: 400;
+    font-size: 64px;
+    padding-top: 54px;
+    color: var(--blue);
+}
+
+.power-menu-popup .button.cancel .icon {
+    color: var(--red);
+}
+
+.power-menu-popup .button.cancel .label {
+    color: var(--red);
+}
+
+.cava-widget {
+    padding: 0;
+    margin-right: 0;
+}
+
+/* GITHUB */
+.github-widget {
+    padding: 0;
+}
+
+.github-widget .icon {
+    font-size: 16px;
+}
+
+/* GITHUB DROPDOWN */
+.github-menu {
+    background-color: var(--glass);
+    max-height: 500px;
+    min-height: 500px;
+    min-width: 420px;
+}
+
+.github-menu .header {
+    border-bottom: 1px solid var(--hairline);
+    font-size: 15px;
+    padding: 8px;
+    color: var(--text);
+    background-color: var(--glass-strong);
+}
+
+.github-menu .footer {
+    border-top: 1px solid var(--hairline);
+    font-size: 12px;
+    padding: 4px 8px 6px 8px;
+    color: var(--text-secondary);
+    background-color: var(--glass-strong);
+}
+
+.github-menu .contents {
+    background-color: #1c1c1e;
+}
+
+.github-menu .contents .item {
+    min-height: 40px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.github-menu .contents .item:hover {
+    background-color: var(--glass-hover);
+    border-bottom: 1px solid rgba(0, 0, 0, 0);
+}
+
+.github-menu .contents .item .title,
+.github-menu .contents .item .description {
+    color: var(--text-secondary);
+}
+
+.github-menu .contents .item .title {
+    font-size: 14px;
+}
+
+.github-menu .contents .item .description {
+    font-size: 12px;
+}
+
+.github-menu .contents .item .icon {
+    font-size: 16px;
+    padding-left: 8px;
+    padding-right: 4px;
+    color: var(--text-secondary);
+}
+
+.github-menu .contents .item.new .icon {
+    color: var(--blue);
+}
+
+/* BATTERY */
+.battery-widget {
+    padding: 0 0px;
+    margin-bottom: 0;
+    margin-top: 1;
+}
+
+.battery-widget .label {
+    padding: 0;
+    margin-top: 1px;
+    color: var(--text);
+}
+
+.battery-widget .icon {
+    font-family: "MacBarIcons";
+    font-weight: 400;
+    font-size: 42px;
+    margin: 0 0 0 6px;
+    padding: 0;
+    color: var(--text);
+}
+
+.battery-widget .icon.status-critical,
+.battery-widget .icon.status-low,
+.battery-widget .icon.status-medium,
+.battery-widget .icon.status-high,
+.battery-widget .icon.status-full,
+.battery-widget .icon.status-charging {
+    color: var(--text);
+}
+
+.battery-widget .progress-container {
+    margin: 0 0 0 5px;
+    padding: 0;
+}
+
+/* RIGHT-CLICK MENU */
+.context-menu,
+QMenu {
+    background-color: #1c1c1e;
+    color: var(--text);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 4px 0;
+    font-size: 13px;
+}
+
+.context-menu::item,
+QMenu::item {
+    background-color: transparent;
+    color: var(--text);
+    padding: 5px 24px 5px 14px;
+    margin: 1px 4px;
+    border-radius: 5px;
+}
+
+.context-menu::item:selected,
+QMenu::item:selected {
+    background-color: var(--blue);
+    color: #ffffff;
+}
+
+.context-menu::item:disabled,
+QMenu::item:disabled {
+    color: var(--text-tertiary);
+}
+
+.context-menu::separator,
+QMenu::separator {
+    height: 1px;
+    background-color: var(--hairline);
+    margin: 4px 8px;
+}
+
+/* STATUS ITEMS */
+.wifi-widget {
+    padding: 0;
+    margin-top: 0;
+}
+
+.wifi-widget .icon {
+    font-family: "MacBarIcons";
+    font-weight: 400;
+    font-size: 36px;
+    padding: 0 4px;
+    margin-top: 0px;
+}
+
+.bluetooth-widget {
+    padding: 0;
+    margin-top: 1;
+}
+
+.bluetooth-widget .icon {
+    font-family: "MacBarIcons";
+    font-weight: 400;
+    font-size: 34px;
+    padding: 0 4px;
+}
+
+.search-widget,
+.custom-widget.search {
+    padding: 0;
+}
+
+.search-widget .icon,
+.custom-widget.search .icon,
+.custom-widget.search .label {
+    font-family: "Segoe Fluent Icons";
+    font-weight: 400;
+    font-size: 14px;
+    padding: 0 4px;
+}
+
+/* NOTIFICATIONS */
+.notification-widget {
+    padding: 0;
+    margin-top: 1;
+}
+
+.notification-widget .icon {
+    font-family: "MacBarIcons";
+    font-weight: 400;
+    font-size: 30px;
+    padding: 0 4px;
+}
+
+.notification-widget .label {
+    font-family: "SF Pro Text";
+    font-size: 13px;
+    padding: 0 4px;
+}
+
+/* CONTROL CENTER TOGGLE */
+.control-center-widget {
+    padding: 0;
+    margin-top: 2;
+}
+
+.control-center-widget .icon {
+    font-family: "MacBarIcons";
+    font-weight: 400;
+    font-size: 34px;
+    color: var(--text);
+    padding: 0 5px;
+}
+
+/* SYSTRAY */
+.systray .pinned-container.drop-target {
+    background: var(--glass-hover);
+}
+
+.systray .unpinned-visibility-btn {
+    border-radius: 4px;
+    height: 10px;
+    min-width: 20px;
+    width: 20px;
+    padding: 0;
+    margin: 2px -5px 0 -5px;
+    border: none;
+    outline: none;
+}
+
+.systray-popup {
+    background-color: var(--glass);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--hairline);
+}
+
+.systray-popup .button {
+    padding: 10px;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+}
+
+.systray-popup .button:hover {
+    background-color: var(--glass-hover);
+    border-radius: 6px;
+}
+
+/* TASKBAR */
+.taskbar-widget {
+    padding: 0;
+    margin: 0 4px;
+}
+
+.taskbar-widget .app-container {
+    margin: 3px 2px;
+    border-radius: 8px;
+    padding: 0 6px;
+    border: 1px solid rgba(0, 0, 0, 0);
+}
+
+.taskbar-widget .app-container .app-title {
+    font-size: 13px;
+    padding-bottom: 1px;
+    padding-left: 4px;
+    color: var(--text);
+}
+
+.taskbar-widget .app-container.foreground {
+    background-color: var(--blue-soft);
+    border: 1px solid var(--blue);
+}
+
+.taskbar-widget .app-container.running {
+    background-color: var(--glass-hover);
+}
+
+.taskbar-widget .app-container.flashing {
+    background-color: rgba(255, 159, 10, 0.25);
+}
+
+.taskbar-widget .app-container.flashing .app-title,
+.taskbar-widget .app-container.flashing .app-title:hover {
+    color: var(--text);
+}
+
+.taskbar-widget .app-container:hover {
+    background-color: var(--glass-pressed);
+}
+
+/* TASKBAR PREVIEW */
+.taskbar-preview {
+    border-radius: 12px;
+    background-color: var(--glass);
+    border: 1px solid var(--hairline);
+}
+
+.taskbar-preview.flashing {
+    background-color: var(--blue-soft);
+}
+
+.taskbar-preview .header {
+    padding-bottom: 12px;
+    padding-top: 4px;
+}
+
+.taskbar-preview .header .title {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.taskbar-preview .close-button {
+    color: var(--text);
+    font-size: 20px;
+    background-color: transparent;
+    border: none;
+    min-width: 20px;
+    min-height: 20px;
+    border-radius: 10px;
+}
+
+.taskbar-preview .close-button:hover {
+    color: #ffffff;
+    background-color: var(--red);
+}
+
+/* CONTROL CENTER
+   Afronding wordt door Windows gedaan (round_corners in config.yaml),
+   dus hier bewust GEEN border-radius en GEEN border. */
+.control-center-menu {
+    background: var(--glass);
+    min-width: 360px;
+    border: none;
+    border-radius: 0;
+}
+
+.control-center-menu .section {
+    background: transparent;
+    margin: 0;
+    padding: 16px 12px;
+    border: none;
+}
+
+.control-center-menu .section.system-controls {
+    padding: 12px 16px 0 16px;
+}
+
+.control-center-menu .section.sliders {
+    padding: 16px;
+}
+
+/* SHARED FLUENT ICONS */
+.control-center-menu .section.system-controls .button,
+.control-center-menu .section.quick-actions .button .icon,
+.control-center-menu .section.sliders .slider .icon,
+.control-center-menu .section.sliders .slider .source-selector,
+.control-center-menu .section.power .plan-name .icon,
+.control-center-menu .section.power .mode-name .icon,
+.control-center-menu .section.media .button {
+    font-family: "Segoe Fluent Icons";
+    font-weight: 400;
+}
+
+/* SHARED HOVER & TRANSITIONS */
+.control-center-menu .section.quick-actions .button .icon,
+.control-center-menu .section.system-controls .button,
+.control-center-menu .section.sliders .slider .source-selector,
+.control-center-menu .section.power .plan-name,
+.control-center-menu .section.power .mode-name,
+.control-center-menu .section.media .button {
+    transition: background-color 0.08s, opacity 0.08s;
+    opacity: 1;
+}
+
+/* SHARED PRESSED STATES */
+.control-center-menu .section.system-controls .button:clicked,
+.control-center-menu .section.system-controls .button:pressed,
+.control-center-menu .section.quick-actions .button .icon:clicked,
+.control-center-menu .section.quick-actions .button .icon:pressed,
+.control-center-menu .section.sliders .slider .source-selector:clicked,
+.control-center-menu .section.sliders .slider .source-selector:pressed,
+.control-center-menu .section.power .plan-name:clicked,
+.control-center-menu .section.power .plan-name:pressed,
+.control-center-menu .section.power .mode-name:clicked,
+.control-center-menu .section.power .mode-name:pressed,
+.control-center-menu .section.media .button:clicked,
+.control-center-menu .section.media .button:pressed {
+    opacity: 0.5;
+}
+
+/* SHARED DISABLED STATES */
+.control-center-menu .section.quick-actions .button.disabled .title,
+.control-center-menu .section.quick-actions .button.disabled .icon,
+.control-center-menu .section.sliders .slider.disabled,
+.control-center-menu .section.media .button.disabled,
+.control-center-menu .section.media .button.disabled:hover {
+    opacity: 0.5;
+}
+
+/* SYSTEM CONTROLS */
+.control-center-menu .section.system-controls .button {
+    background-color: var(--glass-fill);
+    min-height: 32px;
+    max-height: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    font-size: 14px;
+    color: var(--text);
+    border-radius: 16px;
+}
+
+.control-center-menu .section.system-controls .button.profile-image {
+    background-color: transparent;
+}
+
+.control-center-menu .section.system-controls .button:hover {
+    background-color: var(--glass-pressed);
+}
+
+/* QUICK ACTIONS */
+.control-center-menu .section.quick-actions .button {
+    margin: 0 4px;
+    cursor: pointer;
+}
+
+.control-center-menu .section.quick-actions .button .icon {
+    font-size: 16px;
+    background-color: var(--glass-fill);
+    min-height: 48px;
+    border-radius: 14px;
+    color: var(--text);
+    border: 1px solid var(--glass-border);
+}
+
+.control-center-menu .section.quick-actions .button .icon:hover {
+    background-color: var(--glass-pressed);
+}
+
+.control-center-menu .section.quick-actions .button.active .icon {
+    background-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.control-center-menu .section.quick-actions .button.active .icon:hover {
+    background-color: var(--accent-hover);
+    color: var(--accent-text);
+}
+
+.control-center-menu .section.quick-actions .button.disabled .icon:hover {
+    background-color: var(--glass-fill);
+}
+
+.control-center-menu .section.quick-actions .button.active .icon:pressed {
+    background-color: var(--glass-pressed);
+}
+
+.control-center-menu .section.quick-actions .button .title {
+    font-size: 12px;
+    margin: 4px 0 8px 0;
+    padding: 0;
+    color: var(--text);
+}
+
+/* SLIDERS */
+.control-center-menu .section.sliders .slider {
+    background: transparent;
+    border: none;
+    min-height: 34px;
+    margin: 0 4px 0 4px;
+}
+
+.control-center-menu .section.sliders .slider .icon {
+    font-size: 16px;
+    color: var(--text);
+    min-width: 36px;
+}
+
+.control-center-menu .section.sliders .slider .value {
+    min-width: 36px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.control-center-menu .section.sliders .slider .source-selector {
+    font-size: 12px;
+    color: var(--text);
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background-color: var(--glass-fill);
+    margin-left: 4px;
+}
+
+.control-center-menu .section.sliders .slider .source-selector:hover {
+    background-color: var(--glass-pressed);
+}
+
+/* POWER PLAN & POWER MODE */
+.control-center-menu .section.power .plan-name,
+.control-center-menu .section.power .mode-name {
+    background: var(--accent);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    min-height: 36px;
+    margin: 0 4px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.control-center-menu .section.power .plan-name:hover,
+.control-center-menu .section.power .mode-name:hover {
+    background: var(--accent-hover);
+}
+
+.control-center-menu .section.power .mode-name.disabled,
+.control-center-menu .section.power .mode-name.disabled:hover {
+    opacity: 0.5;
+    background: var(--glass-fill);
+}
+
+.control-center-menu .section.power .plan-name .title,
+.control-center-menu .section.power .mode-name .title,
+.control-center-menu .section.power .plan-name .subtext,
+.control-center-menu .section.power .mode-name .subtext {
+    font-size: 12px;
+    color: var(--accent-text);
+}
+
+.control-center-menu .section.power .plan-name .icon,
+.control-center-menu .section.power .mode-name .icon {
+    color: var(--accent-text);
+    font-size: 16px;
+}
+
+.control-center-menu .section.power .plan-name.disabled .title,
+.control-center-menu .section.power .mode-name.disabled .title,
+.control-center-menu .section.power .plan-name.disabled .subtext,
+.control-center-menu .section.power .mode-name.disabled .subtext,
+.control-center-menu .section.power .plan-name.disabled .icon,
+.control-center-menu .section.power .mode-name.disabled .icon {
+    color: var(--text);
+}
+
+/* MEDIA CONTROLS */
+.control-center-menu .section.media {
+    background-color: transparent;
+    padding: 12px;
+}
+
+.control-center-menu .section.media .track-info {
+    padding-left: 8px;
+}
+
+.control-center-menu .section.media .title {
+    font-size: 12px;
+    color: var(--text);
+}
+
+.control-center-menu .section.media .subtext {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.control-center-menu .section.media .button {
+    font-size: 16px;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    min-width: 32px;
+    min-height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+    margin: 0 0 0 4px;
+    border-radius: 16px;
+}
+
+.control-center-menu .section.media .button.prev,
+.control-center-menu .section.media .button.next {
+    color: var(--accent-text);
+    background-color: var(--accent);
+}
+
+.control-center-menu .section.media .button:hover {
+    background-color: var(--accent-hover);
+}
+
+.control-center-menu .section.media .button.prev.disabled,
+.control-center-menu .section.media .button.next.disabled {
+    color: var(--text);
+    background-color: var(--glass-fill);
+}
+
+.control-center-menu .section.media .button.disabled,
+.control-center-menu .section.media .button.disabled:hover {
+    background-color: var(--glass-fill);
+}
+
+/* TEXT FONT = same as clock widget (global "SF Pro Text") */
+.control-center-menu .section.quick-actions .button .title,
+.control-center-menu .section.sliders .slider .value,
+.control-center-menu .section.power .plan-name .title,
+.control-center-menu .section.power .mode-name .title,
+.control-center-menu .section.power .plan-name .subtext,
+.control-center-menu .section.power .mode-name .subtext,
+.control-center-menu .section.media .title,
+.control-center-menu .section.media .subtext,
+.control-center-menu .context-menu,
+.control-center-menu .context-menu::item {
+    font-family: "SF Pro Text";
+}
+
+/* CONTEXT MENUS */
+.control-center-menu .context-menu {
+    padding: 4px 0px;
+    font-size: 13px;
+    color: var(--text);
+    border-radius: 10px;
+    border: 1px solid var(--hairline);
+    background-color: #2c2c2e;
+}
+
+.control-center-menu .context-menu::item {
+    background-color: transparent;
+    padding: 5px 12px;
+    margin: 2px 4px;
+    border-radius: 5px;
+    min-width: 100px;
+}
+
+.control-center-menu .context-menu::item:selected {
+    background-color: var(--blue);
+    color: #ffffff;
+}
+
+.control-center-menu .context-menu::separator {
+    height: 1px;
+    background-color: var(--hairline);
+    margin: 4px 0;
+}
+
+.control-center-menu .context-menu::indicator:unchecked {
+    width: 4px;
+    height: 12px;
+    margin-left: 0;
+    color: transparent;
+    background-color: transparent;
+}
+
+.control-center-menu .context-menu::indicator:checked {
+    width: 4px;
+    height: 12px;
+    background-color: var(--accent);
+    border-radius: 8px;
+    margin-left: 0;
+}
+
+.claude-usage-widget {
+    padding: 0 6px;
+}
+
+/* ACTIVE WINDOW SPACING */
+.widget.active-window-widget {
+    margin-left: 5px;
+    margin-right: 5px;
+    padding-right: 0;
+}
+
+/* ============================================================
+   WI-FI POPUP - macOS DARK (solid)
+   ============================================================ */
+
+.wifi-menu {
+    background-color: #1c1c1e;
+    border: 1px solid #38383a;
+    border-radius: 16px;
+    min-width: 340px;
+    padding: 10px;
+    color: #f2f2f7;
+    font-family: "SF Pro Text";
+}
+
+.wifi-menu .header {
+    background-color: transparent;
+    color: #f2f2f7;
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-weight: 700;
+    padding: 8px 10px 10px 10px;
+    border: none;
+}
+
+.wifi-menu .progress-bar {
+    min-height: 2px;
+    max-height: 2px;
+    background-color: #3a3a3c;
+    color: #0a84ff;
+    border: none;
+    border-radius: 2px;
+}
+
+.wifi-menu .error-message {
+    background-color: rgba(255, 69, 58, 0.18);
+    color: #ff6961;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 12px;
+}
+
+.wifi-menu .wifi-list {
+    background-color: transparent;
+    border: none;
+    padding: 2px 0;
+}
+
+.wifi-menu .wifi-item {
+    background-color: #2c2c2e;
+    color: #f2f2f7;
+    border: 1px solid #38383a;
+    border-radius: 10px;
+    min-height: 48px;
+    padding: 7px 10px;
+    margin: 3px 1px;
+}
+
+.wifi-menu .wifi-item:hover {
+    background-color: #3a3a3c;
+    border: 1px solid rgba(10, 132, 255, 0.45);
+}
+
+.wifi-menu .wifi-item[active=true] {
+    background-color: rgba(10, 132, 255, 0.20);
+    border: 1px solid rgba(10, 132, 255, 0.50);
+}
+
+.wifi-menu .wifi-item .icon {
+    color: #0a84ff;
+    font-family: "Segoe Fluent Icons";
+    font-size: 17px;
+    min-width: 28px;
+}
+
+.wifi-menu .wifi-item .name {
+    color: #f2f2f7;
+    font-family: "SF Pro Text";
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wifi-menu .wifi-item .password,
+.wifi-menu .wifi-item .status,
+.wifi-menu .wifi-item .strength {
+    color: rgba(235, 235, 245, 0.60);
+    font-family: "SF Pro Text";
+    font-size: 11px;
+}
+
+.wifi-menu .wifi-item .controls-container {
+    background-color: transparent;
+    border: none;
+}
+
+.wifi-menu .wifi-item .connect {
+    background-color: #0a84ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-family: "SF Pro Text";
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wifi-menu .wifi-item .connect:hover {
+    background-color: #409cff;
+}
+
+.wifi-menu .footer {
+    background-color: transparent;
+    color: rgba(235, 235, 245, 0.60);
+    border-top: 1px solid #38383a;
+    padding: 8px 4px 2px 4px;
+    font-family: "SF Pro Text";
+    font-size: 11px;
+}
+
+.wifi-menu .footer .settings-button,
+.wifi-menu .footer .refresh-icon {
+    background-color: transparent;
+    color: #0a84ff;
+    border: none;
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-family: "SF Pro Text";
+    font-size: 12px;
+}
+
+.wifi-menu .footer .settings-button:hover,
+.wifi-menu .footer .refresh-icon:hover {
+    background-color: rgba(10, 132, 255, 0.20);
+}
+
+/* ============================================================
+   BLUETOOTH POPUP - macOS DARK (solid)
+   ============================================================ */
+
+.bluetooth-menu {
+    background-color: #1c1c1e;
+    border: 1px solid #38383a;
+    border-radius: 16px;
+    min-width: 340px;
+    min-height: 250px;
+    padding: 8px;
+    color: #f2f2f7;
+    font-family: "SF Pro Text";
+}
+
+.bluetooth-menu .header {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #38383a;
+    padding: 10px 10px 12px 10px;
+}
+
+.bluetooth-menu .header .title {
+    color: #f2f2f7;
+    font-family: "SF Pro Display";
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.bluetooth-menu .header .power-button {
+    background-color: #3a3a3c;
+    color: #f2f2f7;
+    border: none;
+    border-radius: 9px;
+    padding: 5px 12px;
+    font-family: "SF Pro Text";
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bluetooth-menu .header .power-button:checked {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+.bluetooth-menu .progress-bar {
+    min-height: 2px;
+    max-height: 2px;
+    background-color: #3a3a3c;
+    color: #0a84ff;
+    border: none;
+}
+
+.bluetooth-menu .error-message {
+    background-color: rgba(255, 69, 58, 0.18);
+    color: #ff6961;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 12px;
+}
+
+.bluetooth-menu .bluetooth-list,
+.bluetooth-menu .section {
+    background-color: transparent;
+    border: none;
+}
+
+.bluetooth-menu .section-title {
+    color: rgba(235, 235, 245, 0.60);
+    font-family: "SF Pro Text";
+    font-size: 11px;
+    font-weight: 700;
+    padding: 12px 10px 5px 10px;
+}
+
+.bluetooth-menu .bluetooth-item {
+    background-color: #2c2c2e;
+    color: #f2f2f7;
+    border: 1px solid #38383a;
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 7px 10px;
+    margin: 3px 1px;
+}
+
+.bluetooth-menu .bluetooth-item:hover {
+    background-color: #3a3a3c;
+    border: 1px solid rgba(10, 132, 255, 0.45);
+}
+
+.bluetooth-menu .bluetooth-item.active {
+    background-color: rgba(10, 132, 255, 0.20);
+    border: 1px solid rgba(10, 132, 255, 0.50);
+}
+
+.bluetooth-menu .bluetooth-item .icon {
+    color: #0a84ff;
+    font-family: "Segoe Fluent Icons";
+    font-size: 18px;
+    font-weight: 400;
+    min-width: 28px;
+    margin-right: 10px;
+}
+
+.bluetooth-menu .bluetooth-item .name {
+    color: #f2f2f7;
+    font-family: "SF Pro Text";
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bluetooth-menu .bluetooth-item .status,
+.bluetooth-menu .bluetooth-item .battery {
+    color: rgba(235, 235, 245, 0.60);
+    font-family: "SF Pro Text";
+    font-size: 11px;
+}
+
+.bluetooth-menu .bluetooth-item .battery-icon {
+    color: #30d158;
+    font-family: "Segoe Fluent Icons";
+    font-size: 15px;
+}
+
+.bluetooth-menu .bluetooth-item .controls-container {
+    background-color: transparent;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.bluetooth-menu .bluetooth-item .connect {
+    background-color: #0a84ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-family: "SF Pro Text";
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bluetooth-menu .bluetooth-item .connect:hover {
+    background-color: #409cff;
+}
+
+.bluetooth-menu .footer {
+    background-color: transparent;
+    border-top: 1px solid #38383a;
+    padding: 8px 8px 3px 8px;
+}
+
+.bluetooth-menu .footer .settings-button {
+    background-color: transparent;
+    color: #0a84ff;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-family: "SF Pro Text";
+    font-size: 12px;
+}
+
+.bluetooth-menu .footer .settings-button:hover {
+    background-color: rgba(10, 132, 255, 0.20);
+}
+
+.bluetooth-menu .footer .scan-icon {
+    background-color: transparent;
+    color: #0a84ff;
+    border: none;
+    border-radius: 8px;
+    min-width: 28px;
+    min-height: 28px;
+    font-family: "Segoe Fluent Icons";
+    font-size: 16px;
+}
+
+.bluetooth-menu .footer .scan-icon:hover {
+    background-color: rgba(10, 132, 255, 0.20);
+}
+
+/* ============================================================
+   WI-FI CONNECTED NETWORK - OVERLAP FIX
+   ============================================================ */
+
+.wifi-menu .wifi-item[active="true"] {
+    min-height: 112px !important;
+    height: 112px !important;
+    padding: 10px 12px !important;
+    box-sizing: border-box;
+}
+
+.wifi-menu .wifi-item[active="true"] .controls-container {
+    padding-top: 8px !important;
+    min-height: 34px;
+    background-color: transparent;
+}
+
+.wifi-menu .wifi-item[active="true"] .connect {
+    min-height: 28px;
+    padding: 5px 12px;
+    box-sizing: border-box;
+}
+
+/* MACOS MARGINS (links / rechts) */
+.widget.clock-widget {
+    margin-right: 16px;
+    padding-right: 6px;
+}
+
+.widget.home-widget {
+    margin-left: 14px;
+}
