@@ -2,21 +2,22 @@
 // @id              yasb-cc-liquid-glass
 // @name            YASB Liquid Glass
 // @description     Refracting, blurred glass for the Golden Gate Control Center, Notification Center and desktop widgets
-// @version         1.1
+// @version         1.5
 // @author          you
 // @include         yasb.exe
 // @architecture    x86-64
-// @compilerOptions -lgdi32 -ldwmapi -O3
+// @compilerOptions -lgdi32 -ldwmapi -ladvapi32 -O3
 // @license         GPL-3.0
 // ==/WindhawkMod==
 
 // ==WindhawkModReadme==
 /*
-Needs the Golden Gate theme v193 or newer. The refraction follows the "Lens" idea
+Needs the Golden Gate theme v206 or newer. The refraction follows the "Lens" idea
 of the Windhawk mod "MacOS Style Dock" (GPL-3.0), rewritten for the CPU.
 
 Control Center and Notification Center bend the live screen. Desktop widgets bend
-a picture of the desktop, refreshed twice a second, so they show in screenshots.
+a picture of the desktop, taken again when the wallpaper changes, so they show
+in screenshots.
 
 Win+Ctrl+Shift+G freezes the live panels so they show in screenshots.
 */
@@ -40,6 +41,9 @@ Win+Ctrl+Shift+G freezes the live panels so they show in screenshots.
   $name: Background updates per second (10-60)
 - live: true
   $name: Live background
+- delay: 30
+  $name: Glass delay in ms (0-80)
+  $description: Raise it if the glass runs ahead of the panel, lower it if it trails behind
 */
 // ==/WindhawkModSettings==
 
@@ -51,6 +55,7 @@ Win+Ctrl+Shift+G freezes the live panels so they show in screenshots.
 #include <cwchar>
 #include <cstdint>
 #include <cstring>
+#include <deque>
 #include <memory>
 #include <vector>
 
@@ -58,17 +63,18 @@ Win+Ctrl+Shift+G freezes the live panels so they show in screenshots.
 #define WDA_EXCLUDEFROMCAPTURE 0x11
 #endif
 
-struct { int blur, refraction, depth, saturation, tint, highlight, fps; bool live; } g_set;
+struct { int blur, refraction, depth, saturation, tint, highlight, fps; bool live; int delay; } g_set;
 struct Tile { float x, y, w, h, r; };
 
 HANDLE g_thread, g_wake;  // g_wake: the theme just moved its tiles
 std::atomic<bool> g_stop{false}, g_reload{false};
+std::atomic<bool> g_busy{false};  // a Control or Notification Center is open
 
 void LoadSettings() {
     auto get = [](PCWSTR n, int lo, int hi) { return std::clamp(Wh_GetIntSetting(n), lo, hi); };
     g_set = {get(L"blur", 0, 40), get(L"refraction", 0, 200), get(L"depth", 4, 60),
              get(L"saturation", 100, 220), get(L"tint", 0, 80), get(L"highlight", 0, 100),
-             get(L"fps", 10, 60), Wh_GetIntSetting(L"live") != 0};
+             get(L"fps", 10, 60), Wh_GetIntSetting(L"live") != 0, get(L"delay", 0, 80)};
 }
 
 // A top-down 32-bit bitmap with its own DC
@@ -332,6 +338,22 @@ void WaitPumping(HANDLE h) {
     }
 }
 
+// Changes when the wallpaper does, also when switching virtual desktops
+uint64_t WallpaperStamp() {
+    WCHAR path[MAX_PATH * 2]{};
+    DWORD size = sizeof(path);
+    RegGetValueW(HKEY_CURRENT_USER, L"Control Panel\\Desktop", L"WallPaper", RRF_RT_REG_SZ, nullptr, path, &size);
+    uint64_t h = 1469598103934665603ull;
+    for (WCHAR* p = path; *p; p++) h = (h ^ *p) * 1099511628211ull;
+    // Slideshows keep the name and rewrite this file
+    WCHAR copy[MAX_PATH];
+    if (ExpandEnvironmentStringsW(L"%APPDATA%\\Microsoft\\Windows\\Themes\\TranscodedWallpaper", copy, MAX_PATH)) {
+        WIN32_FILE_ATTRIBUTE_DATA d{};
+        if (GetFileAttributesExW(copy, GetFileExInfoStandard, &d)) h ^= d.ftLastWriteTime.dwLowDateTime;
+    }
+    return h;
+}
+
 // Takes and blurs the background of one window, so drawing never waits for it
 struct Source {
     HWND panel = nullptr, glass = nullptr;
@@ -352,12 +374,16 @@ struct Source {
     void Run() {
         Dib screen;
         std::vector<uint32_t> before;
-        RECT taken{};
-        ULONGLONG bareAt = 0;
-        bool wasBare = false;
+        // A remembered picture counts as taken
+        auto old = Get();
+        RECT taken = old ? old->rc : RECT{};
+        uint64_t wall = 0;
+        ULONGLONG wallAt = 0;
+        int retake = 0;
+        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
         while (!quit) {
             ULONGLONG start = GetTickCount64();
-            DWORD wait = desktop ? 100 : 1000u / g_set.fps;
+            DWORD wait = desktop ? 250 : 1000u / g_set.fps;
             bool live = !desktop && g_set.live && !frozen;
 
             RECT wr;
@@ -373,22 +399,23 @@ struct Source {
                                  : area.left != taken.left || area.right != taken.right || area.top != taken.top ||
                                        area.bottom - (int)(320 * k) > taken.bottom;
             // Screenshots stall the screen, so none while the tiles are moving
-            bool take = moved || (live && start - movedAt > 150);
+            bool take = moved || (live && start - movedAt > 450);
 
             if (desktop) {
-                // Only take a picture when nothing covers the widget
+                // A widget's background only changes with the wallpaper, so no screenshots otherwise
+                uint64_t stamp = WallpaperStamp();
+                if (stamp != wall) {
+                    wall = stamp, wallAt = start;
+                    retake = 2;
+                }
+                // Twice: once after the desktop switch, once when any fade is surely over
+                bool due = retake > 0 && start - wallAt > (retake == 2 ? 700u : 2200u);
                 auto bare = [&](int fx, int fy) {
                     POINT at{wr.left + ww * fx / 4, wr.top + wh * fy / 4};
                     return GetAncestor(WindowFromPoint(at), GA_ROOT) == panel;
                 };
-                bool now = bare(2, 2) && bare(1, 1) && bare(3, 1) && bare(1, 3) && bare(3, 3);
-                if (now && !wasBare) bareAt = start;
-                wasBare = now;
-                // Fast just after uncovering, as the minimize animation is still running
-                bool fresh = start - bareAt < 1200;
-                if (fresh) wait = 80;
-                take = now;
-                if (now && !fresh && !moved) wait = 500;
+                take = !g_busy && (moved || due) && bare(2, 2) && bare(1, 1) && bare(3, 1) && bare(1, 3) && bare(3, 3);
+                if (take && due) retake--;
             }
 
             int sw = area.right - area.left, sh = area.bottom - area.top;
@@ -432,10 +459,29 @@ struct Source {
     }
 };
 
+// The last background of each closed panel, so reopening needs no screenshot during the animation
+std::vector<std::pair<HWND, std::shared_ptr<const Frame>>> g_cache;
+
+double NowMs() {
+    LARGE_INTEGER t, f;
+    QueryPerformanceCounter(&t);
+    QueryPerformanceFrequency(&f);
+    return t.QuadPart * 1000.0 / f.QuadPart;
+}
+
+// Where the tiles were at one moment
+struct State {
+    double at;
+    float alpha;
+    std::vector<Tile> tiles;
+    bool drawn = false;
+};
+
 // Everything that belongs to one YASB window with glass behind it
 struct Panel {
     HWND panel = nullptr, glass = nullptr;
-    bool desktop = false, shown = false, dirty = false;
+    bool desktop = false, shown = false, dirty = false, pending = false;
+    std::deque<State> history;
     Source source;
     Dib out;
     std::shared_ptr<const Frame> frame;
@@ -445,6 +491,11 @@ struct Panel {
 
     bool Begin() {
         source.panel = panel, source.glass = glass, source.desktop = desktop;
+        for (auto& [w, f] : g_cache)
+            if (w == panel) {
+                source.latest = f;
+                source.movedAt = GetTickCount64();  // refresh only once the tiles are still
+            }
         source.kick = CreateEventW(nullptr, FALSE, FALSE, nullptr);
         source.thread = CreateThread(nullptr, 0, Source::Start, &source, 0, nullptr);
         return source.thread != nullptr;
@@ -454,7 +505,7 @@ struct Panel {
         shown = false;
         dirty = false;
     }
-    void Close() {
+    void Close(bool reopen = false) {
         source.quit = true;
         SetEvent(source.kick);
         if (source.thread) {
@@ -462,7 +513,11 @@ struct Panel {
             CloseHandle(source.thread);
         }
         CloseHandle(source.kick);
-        if (!desktop && IsWindow(panel)) SetWindowDisplayAffinity(panel, WDA_NONE);
+        if (reopen && !desktop) {
+            std::erase_if(g_cache, [&](auto& e) { return e.first == panel || !IsWindow(e.first); });
+            if (source.latest) g_cache.emplace_back(panel, source.latest);
+        }
+        if (!reopen && !desktop && IsWindow(panel)) SetWindowDisplayAffinity(panel, WDA_NONE);
         DestroyWindow(glass);
         out.Free();
     }
@@ -476,6 +531,8 @@ struct Panel {
         if (!ReadTitle(panel, k, alpha, tiles, title.data()) || tiles.empty()) {
             Hide();
             lastTitle[0] = 0;
+            history.clear();
+            pending = false;
             return;
         }
         bool moved = wcscmp(title.data(), lastTitle.data()) != 0 || !EqualRect(&wr, &lastRect);
@@ -484,16 +541,26 @@ struct Panel {
         wcscpy(lastTitle.data(), title.data());
         lastRect = wr;
 
+        // YASB shows a frame a little after it says where the tiles are, so the glass waits as long
+        double now = NowMs(), delay = desktop ? 0 : g_set.delay;
+        if (moved || history.empty()) history.push_back({now, alpha, tiles});
+        while (history.size() > 1 && history[1].at <= now - delay) history.pop_front();
+        State& st = history.front();
+        bool due = st.at <= now - delay;
+        pending = history.size() > 1 || !due;
+        if (!due) return;
+
         auto next = source.Get();
         if (!next) return;
-        if (!moved && shown && next == frame) return;
+        if (st.drawn && shown && next == frame) return;
         frame = next;
+        st.drawn = true;
 
         int ww = wr.right - wr.left, wh = wr.bottom - wr.top;
         if (!out.Size(ww, wh)) return;
-        Job job{&out, frame.get(), &tiles,
+        Job job{&out, frame.get(), &st.tiles,
                 (int)(wr.left - frame->rc.left), (int)(wr.top - frame->rc.top),
-                (int)(origin.x - wr.left), (int)(origin.y - wr.top), 1, k, alpha};
+                (int)(origin.x - wr.left), (int)(origin.y - wr.top), 1, k, st.alpha};
         DrawAll(job);
         dirty = true;
     }
@@ -548,7 +615,7 @@ DWORD WINAPI Worker(void*) {
     while (!g_stop) {
         MSG msg;
         while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE)) DispatchMessageW(&msg);
-        if (g_reload.exchange(false)) { closeAll(); LoadSettings(); }
+        if (g_reload.exchange(false)) { closeAll(); g_cache.clear(); LoadSettings(); }
         ULONGLONG tick = GetTickCount64();
 
         auto down = [](int key) { return (GetAsyncKeyState(key) & 0x8000) != 0; };
@@ -570,7 +637,7 @@ DWORD WINAPI Worker(void*) {
         // Drop closed windows
         for (size_t i = 0; i < panels.size();) {
             if (IsWindow(panels[i]->panel) && IsWindowVisible(panels[i]->panel)) { i++; continue; }
-            panels[i]->Close();
+            panels[i]->Close(true);
             delete panels[i];
             panels.erase(panels.begin() + i);
         }
@@ -594,10 +661,14 @@ DWORD WINAPI Worker(void*) {
                     wc.lpszClassName, L"", WS_POPUP, 0, 0, 1, 1, nullptr, nullptr, wc.hInstance, nullptr);
                 if (!p->glass) { delete p; continue; }
                 // Live windows stay out of the picture, or the glass bends itself
+                DWORD affinity = WDA_NONE;
+                GetWindowDisplayAffinity(w, &affinity);
+                // A panel left out of screenshots last time must show again while frozen
+                if (frozen && affinity != WDA_NONE) SetWindowDisplayAffinity(w, WDA_NONE);
                 if (!p->desktop && !frozen) {
                     SetWindowDisplayAffinity(w, WDA_EXCLUDEFROMCAPTURE);
                     SetWindowDisplayAffinity(p->glass, WDA_EXCLUDEFROMCAPTURE);
-                    DwmFlush();
+                    if (affinity != WDA_EXCLUDEFROMCAPTURE) DwmFlush();
                 }
                 p->source.frozen = frozen;
                 if (!p->Begin()) { p->Close(); delete p; continue; }
@@ -605,14 +676,21 @@ DWORD WINAPI Worker(void*) {
             }
         }
 
+        bool open = false;
+        for (Panel* p : panels) open = open || !p->desktop;
+        g_busy = open;
         for (Panel* p : panels) p->Draw();
         for (Panel* p : panels) p->Present();
 
         // Wakes the moment the tiles or a background change
-        MsgWaitForMultipleObjects(1, &g_wake, FALSE, panels.empty() ? 15 : 8, QS_ALLINPUT);
+        bool waiting = false;
+        for (Panel* p : panels) waiting = waiting || p->pending;
+        if (waiting) DwmFlush();  // look again at the next screen refresh
+        else MsgWaitForMultipleObjects(1, &g_wake, FALSE, panels.empty() ? 15 : 8, QS_ALLINPUT);
     }
 
     closeAll();
+    g_cache.clear();
     UnregisterClassW(wc.lpszClassName, wc.hInstance);
     return 0;
 }

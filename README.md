@@ -20,19 +20,19 @@ https://github.com/user-attachments/assets/d6bc5479-b0de-4b36-8532-399fc01374a4
 
 ![Showcase 6](Showcase-6.png)
 
-## YASB 3.0 Theme (macOS Golden Gate) v196
+## YASB 3.0 Theme (macOS Golden Gate) v206
 
 A custom YASB 3.0 theme inspired by macOS, with an app menu bar, status menus, Dynamic Island, Control Center, Notification Center with widgets, a System Settings window and refractive Liquid Glass.
 
 Requires **YASB 3.0** ([Dev Release](https://github.com/amnweb/yasb/releases/tag/dev)). This theme is not compatible with YASB 2.
 
 > [!IMPORTANT]
-> v196 expects the **YASB Liquid Glass** Windhawk mod by default. Either [install the mod](#liquid-glass) or turn off **Settings > Appearance > Use the Windhawk Mod**. With the switch on and no mod installed, Control Center, Notification Center and the glass desktop widgets have no blur behind them.
+> v206 expects the **YASB Liquid Glass** Windhawk mod by default. Either [install the mod](#liquid-glass) or turn off **Settings > Appearance > Use the Windhawk Mod**. With the switch on and no mod installed, Control Center, Notification Center and the glass desktop widgets have no blur behind them.
 
 ### Contents
 
 - [Features](#features)
-- [What's new in v196](#whats-new-in-v196)
+- [What's new in v206](#whats-new-in-v206)
 - [Menu Bar](#menu-bar)
 - [Dynamic Island](#dynamic-island)
 - [Control Center](#control-center)
@@ -66,13 +66,20 @@ Requires **YASB 3.0** ([Dev Release](https://github.com/amnweb/yasb/releases/tag
 - **Click outside to close** menus, Control Center and Notification Center.
 - **Keyboard support:** use the left and right arrow keys to move between menus.
 
+### What's new in v206
+
+- **Widgets:** rounder corners, darker solid cards and a bolder calendar. With **Clear Widgets** on, they are almost untinted, the small calendar can be paged through and the small weather widget shows three days.
+- **Menus:** the Apple and app menus, Sound, Battery, Wi-Fi and Bluetooth are tinted like Control Center.
+- **Animations:** a calmer Control Center zoom with the mod on, a smoother end of the Notification Center slide and a faster **Clear All**.
+- **Liquid Glass** (mod 1.5): the glass waits a moment so it stays with the panel (**Glass delay** setting), reopening a panel reuses the last background, and desktop widgets only take a new picture when the wallpaper changes. This means fewer stutters.
+
+Coming from an older version? Run the [install command](#step-3-apply-the-theme) again, then paste the new mod code into Windhawk (**Copy Mod Code**) and compile it.
+
 ### What's new in v196
 
 - **Smart menu bar:** the bar text switches between dark and light as soon as what is behind it changes, for example when you switch to a virtual desktop with another wallpaper. It does not need the Windhawk mod.
 - **Smoother Liquid Glass** (mod 1.1): the glass follows the Control Center and Notification Center animations more closely. Screenshots of the background are taken on a separate thread and pause while the panels move.
 - New glass defaults: blur 7, refraction 200%, dark tint 25%.
-
-Coming from an older version? Run the [install command](#step-3-apply-the-theme) again, then paste the new mod code into Windhawk (**Copy Mod Code**) and compile it.
 
 ### What's new in v192
 
@@ -268,6 +275,7 @@ You can also copy the code straight from GitHub: open [**YASB Liquid Glass**](wi
 | Edge highlight | 35% | 0-100% |
 | Background updates per second | 30 | 10-60 |
 | Live background | On | On/Off |
+| Glass delay | 30 ms | 0-80. Raise it if the glass runs ahead of a panel, lower it if it trails |
 
 **Screenshots:** Control Center and Notification Center are hidden from screen capture while the live glass is active. Press **Win+Ctrl+Shift+G** to freeze the glass so they show up, and press it again to go back. Desktop widgets show in screenshots as normal.
 
@@ -344,16 +352,16 @@ Install the [YASB 3.0 Dev Release](https://github.com/amnweb/yasb/releases/tag/d
 
 #### Step 3: Apply the theme
 
-Download [**`yasb-goldengate-v196.zip`**](yasb-goldengate-v196.zip) from this repository (open it and choose **Download raw file**) and keep it in your Windows Downloads folder.
+Download [**`yasb-goldengate-v206.zip`**](yasb-goldengate-v206.zip) from this repository (open it and choose **Download raw file**) and keep it in your Windows Downloads folder.
 
 Open PowerShell and paste the following command:
 
 ```powershell
 $yasb = if ($env:YASB_CONFIG_HOME) { $env:YASB_CONFIG_HOME } else { Join-Path $HOME ".config\yasb" }
-$zip = Join-Path $HOME "Downloads\yasb-goldengate-v196.zip"
+$zip = Join-Path $HOME "Downloads\yasb-goldengate-v206.zip"
 
 if (-not (Test-Path $zip)) {
-    throw "yasb-goldengate-v196.zip was not found in your Downloads folder."
+    throw "yasb-goldengate-v206.zip was not found in your Downloads folder."
 }
 
 yasbc stop
@@ -372,10 +380,10 @@ yasbc start
 The command automatically:
 
 1. Uses `YASB_CONFIG_HOME` when it is set; otherwise, it uses the default `"$HOME\.config\yasb"` configuration folder.
-2. Checks that `yasb-goldengate-v196.zip` exists in your Downloads folder before changing your configuration.
+2. Checks that `yasb-goldengate-v206.zip` exists in your Downloads folder before changing your configuration.
 3. Stops YASB.
 4. Creates a timestamped backup of your existing YASB configuration folder, next to the original folder.
-5. Extracts `yasb-goldengate-v196.zip` into your YASB configuration folder and overwrites matching files.
+5. Extracts `yasb-goldengate-v206.zip` into your YASB configuration folder and overwrites matching files.
 6. Runs the icon generation script with PowerShell's profile loading disabled. The script uses your installed SF Pro font and `widgets\symbols.txt`.
 7. Starts YASB again.
 
@@ -418,7 +426,7 @@ The theme runs PowerShell scripts with `-ExecutionPolicy Bypass`.
 |---|---|
 | `watch.ps1` | Uses a keyboard hook (Caps Lock, PrtScn, Win+Shift+S) and watches the clipboard and Screenshots folders (including OneDrive). Saves screenshot previews in `%TEMP%` and writes `%TEMP%\yasb-notch.log`. |
 | `volumekeys.ps1` | Takes over the volume keys (2% steps) and hides the Windows volume pop-up. Turn off **Hide Windows Volume Pop-ups** to stop this. |
-| `barlight.ps1` | Looks at the top edge of the main screen three times a second, so the menu bar can pick dark or light text. Nothing is saved or sent. Turn off **Dark Text on Light Wallpapers** to stop using the result. |
+| `barlight.ps1` | Looks at the top edge of the main screen when the wallpaper or the active window changes (and now and then in between), so the menu bar can pick dark or light text. Nothing is saved or sent. Turn off **Dark Text on Light Wallpapers** to stop using the result. |
 | `clickaway.ps1` | Uses a mouse hook to notice clicks outside YASB, so menus can close. |
 | `mediawatch.ps1` | Reads the current media session from Windows and saves album art in `%TEMP%`. |
 | `wallpaper.ps1`, `wallpapers.ps1` | Check how light the wallpaper is, list wallpapers and set the one you pick. |
